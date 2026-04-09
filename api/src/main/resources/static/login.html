@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CamiKana | Acceso Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+    <div class="field-bg"></div>
+    <div class="field-circle"></div>
+
+    <div class="login-wrapper">
+        <div class="team-badge">
+            <div class="badge-icon">⚽</div>
+            <h1>CAMIKANA</h1>
+            <p>Panel de Administración</p>
+        </div>
+
+        <div class="login-card">
+            <div class="card-label">Acceso Restringido</div>
+            <div class="card-title">INICIO DE SESIÓN</div>
+
+            <div class="error-msg" id="errorMsg">⚠ Usuario o contraseña incorrectos</div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Usuario</label>
+                    <input type="text" id="user" placeholder="tu_usuario" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="pass" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn-login" id="btnLogin">ENTRAR AL CAMPO</button>
+            </form>
+        </div>
+
+        <a href="index.html" class="back-link"><span>←</span> Volver a la tienda</a>
+    </div>
+    <script src="js/login.js"></script>
+</body>
+</html>

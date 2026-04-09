@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CamiKana | Colección 2026</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar-custom">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="#" class="navbar-brand-text">
+                <span class="brand-dot"></span>
+                CAMIKANA
+            </a>
+            <button class="btn-admin" onclick="location.href='login.html'">Admin</button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-lines"></div>
+        <div class="container position-relative">
+            <div class="hero-tag">Colección Oficial</div>
+            <h1>CAMISAS<br><span>ÉPICAS</span></h1>
+            <p class="hero-sub">2026 · Retro · Ediciones Especiales</p>
+        </div>
+    </section>
+
+    <!-- FILTROS -->
+ <div class="container">
+    <div class="toolbar-wrapper">
+        <div class="filters-bar">
+            <button class="filter-btn active" onclick="filtrar('todos', this)">Todos</button>
+            <button class="filter-btn" onclick="filtrar('actual', this)">2026</button>
+            <button class="filter-btn" onclick="filtrar('retro', this)">Retro</button>
+            <button class="filter-btn" onclick="filtrar('stock', this)">Disponibles</button>
+        </div>
+
+        <div class="search-wrapper">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="buscador" placeholder="Buscar equipo..." oninput="buscar()">
+        </div>
+    </div>
+</div>
+
+
+    <!-- CATÁLOGO -->
+    <section class="catalog-section">
+        <div class="container">
+            <div class="row g-4" id="catalogo">
+                <!-- skeleton -->
+                <div class="col-6 col-md-3">
+                    <div class="skeleton" style="height:360px"></div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="skeleton" style="height:360px"></div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="skeleton" style="height:360px"></div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="skeleton" style="height:360px"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL COMPRA -->
+    <div class="modal fade" id="modalCompra" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content">
+                <div class="modal-header-custom">
+                    <div class="modal-label">Selecciona tu talla</div>
+                    <div class="modal-name" id="mNombre"></div>
+                    <p class="modal-instruction">Elige la talla y te conectamos por WhatsApp</p>
+                </div>
+                <div class="modal-body-custom">
+                    <div class="modal-sizes" id="mTallas"></div>
+                    <button id="btnWp" class="btn-whatsapp" disabled>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                        </svg>
+                        PEDIR POR WHATSAPP
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+ <footer class="footer">
+    <div class="container">
+        <div class="row g-4 justify-content-between">
+            <div class="col-md-4 footer-brand-section">
+                <a href="#" class="navbar-brand-text mb-3">
+                    <span class="brand-dot"></span> CAMIKANA
+                </a>
+                <p class="footer-description">
+                    Llevamos la pasión del fútbol a tu estilo diario. Colecciones épicas, retro y exclusivas para los verdaderos amantes del juego.
+                </p>
+            </div>
+
+            <div class="col-md-3 text-center">
+                <h5 class="footer-title">SÍGUENOS</h5>
+                <div class="social-links-grid">
+                    <a href="https://wa.me/50686670745" target="_blank" class="social-card wa" aria-label="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://www.instagram.com/keinth.v17" target="_blank" class="social-card ig" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.facebook.com/keinth.vialesreyes" target="_blank" class="social-card fb" aria-label="Facebook">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-3 text-md-end">
+                <h5 class="footer-title">CONTACTO</h5>
+                <ul class="footer-info-list">
+                    <li>Limon, Costa Rica<i class="fas fa-map-marker-alt"></i></li>
+                    <li>Soporte 24/7 <i class="fas fa-clock"></i></li>
+                    <li>keinthviales17@gmail.com <i class="fas fa-envelope"></i></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="divider-line"></div>
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <p class="m-0">© 2026 CamiKana. Todos los derechos reservados.</p>
+                <a href="https://wa.me/50686670745" class="designer-tag">
+                    Diseñado por <span>Keinth Viales Reyes</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<a href="https://wa.me/50686670745" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+    <i class="fab fa-whatsapp"></i>
+    <span class="tooltip-chat">¿Necesitas ayuda?</span>
+</a>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/index.js"></script>
+</body>
+
+</html>
